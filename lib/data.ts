@@ -19,8 +19,26 @@ export const SWINMO_TIMEZONES = [
   "Africa/Lagos", "Africa/Maputo",
 ];
 export const COUNTRY_COOKIE = "fr_cc";
-export const PRICE = process.env.NEXT_PUBLIC_PRICE || "À définir";
-export const OLD_PRICE = process.env.NEXT_PUBLIC_OLD_PRICE || "";
+// Prix de référence en FCFA. Il est affiché en euros en Europe et en dollars dans le reste du monde (voir lib/price.ts).
+export const PRICE_FCFA = Number(process.env.NEXT_PUBLIC_PRICE_FCFA) || 11998;
+export const OLD_PRICE_FCFA = Number(process.env.NEXT_PUBLIC_OLD_PRICE_FCFA) || 0;
+export const FCFA_PER_EUR = 655.957; // parité fixe
+export const USD_PER_EUR_FALLBACK = 1.0894; // taux BCE du 30 novembre 2026, utilisé si la source en ligne ne répond pas
+
+// Pays où le prix s'affiche en FCFA (zones UEMOA et CEMAC).
+export const FCFA_COUNTRIES = ["BJ", "BF", "CI", "GW", "ML", "NE", "SN", "TG", "CM", "CF", "TD", "CG", "GQ", "GA"];
+// Pays où le prix s'affiche en euros (Europe et départements français d'outre-mer). Partout ailleurs : dollars.
+export const EUR_COUNTRIES = [
+  "AD", "AL", "AT", "BA", "BE", "BG", "BY", "CH", "CY", "CZ", "DE", "DK", "EE", "ES", "FI", "FR", "GB", "GR", "HR", "HU", "IE", "IS",
+  "IT", "LI", "LT", "LU", "LV", "MC", "MD", "ME", "MK", "MT", "NL", "NO", "PL", "PT", "RO", "RS", "SE", "SI", "SK", "SM", "UA", "VA", "XK",
+  "RE", "GP", "MQ", "GF", "YT",
+];
+// Secours par fuseau horaire quand le pays n'est pas connu.
+export const FCFA_TIMEZONES = [
+  "Africa/Abidjan", "Africa/Dakar", "Africa/Bamako", "Africa/Ouagadougou", "Africa/Niamey", "Africa/Lome", "Africa/Porto-Novo",
+  "Africa/Bissau", "Africa/Douala", "Africa/Libreville", "Africa/Brazzaville", "Africa/Bangui", "Africa/Ndjamena", "Africa/Malabo",
+  "Africa/Lagos",
+];
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
 export type Part = {

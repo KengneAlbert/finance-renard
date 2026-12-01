@@ -1,4 +1,5 @@
-import { CHECKOUT_URL, OLD_PRICE, PRICE } from "@/lib/data";
+import { CHECKOUT_URL } from "@/lib/data";
+import { getPrices, type Prices } from "@/lib/price";
 
 type Variant = "gold" | "dark" | "ghost";
 
@@ -31,11 +32,24 @@ export function CtaButton({
   );
 }
 
-export function Price({ big = false }: { big?: boolean }) {
+/* Les trois devises sont dans la page ; le CSS n'en montre qu'une, selon html[data-cur] posé par Motion.tsx. */
+function Amount({ p }: { p: Prices }) {
+  return (
+    <>
+      <span className="cur cur-fcfa">{p.fcfa}</span>
+      <span className="cur cur-eur">{p.eur}</span>
+      <span className="cur cur-usd">{p.usd}</span>
+    </>
+  );
+}
+
+export async function Price({ big = false }: { big?: boolean }) {
+  const { price, old } = await getPrices();
   return (
     <p className={`price${big ? " price-big" : ""}`}>
-      {OLD_PRICE && <s>{OLD_PRICE}</s>}
-      <strong>{PRICE}</strong>
+      {old && <s><Amount p={old} /></s>}
+      <strong><Amount p={price} /></strong>
+      {big && <small className="price-ref">Environ, soit {price.fcfa}</small>}
     </p>
   );
 }

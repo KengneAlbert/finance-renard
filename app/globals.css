@@ -77,6 +77,11 @@ html[data-js] [data-reveal][data-in]{opacity:1;transform:none}
 .price{display:inline-flex;gap:.6rem;align-items:baseline;line-height:1}
 .price strong{font-family:var(--serif);font-weight:400;font-size:1.7rem;letter-spacing:-.02em}
 .price s{color:var(--mut);font-size:1rem}
+.cur-eur,.cur-usd,.price-ref,html[data-cur="eur"] .cur-fcfa,html[data-cur="usd"] .cur-fcfa{display:none}
+html[data-cur="eur"] .cur-eur,html[data-cur="usd"] .cur-usd{display:inline}
+html[data-cur="eur"] .price-ref,html[data-cur="usd"] .price-ref{display:block}
+.price-big{flex-wrap:wrap}
+.price-ref{flex-basis:100%;font-size:.8rem;color:var(--mut);margin-top:.5rem}
 .price-big strong{font-size:clamp(2.6rem,6vw,4.2rem);color:var(--gold)}
 
 /* barre de progression + en-tête */

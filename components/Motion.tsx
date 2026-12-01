@@ -1,10 +1,24 @@
 "use client";
 import { useEffect } from "react";
-import { CHARIOW_URL, COUNTRY_COOKIE, SWINMO_COUNTRIES, SWINMO_TIMEZONES, SWINMO_URL } from "@/lib/data";
+import {
+  CHARIOW_URL, COUNTRY_COOKIE, EUR_COUNTRIES, FCFA_COUNTRIES, FCFA_TIMEZONES, SWINMO_COUNTRIES, SWINMO_TIMEZONES, SWINMO_URL,
+} from "@/lib/data";
+
+const visitorCountry = () => document.cookie.match(new RegExp(`(?:^|; )${COUNTRY_COOKIE}=([A-Z]{2})`))?.[1];
+const visitorZone = () => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch { return ""; } };
+
+/* Devise d'affichage : FCFA dans les zones UEMOA et CEMAC, euros en Europe, dollars ailleurs. */
+function pickCurrency(): "fcfa" | "eur" | "usd" {
+  const cc = visitorCountry();
+  if (cc) return FCFA_COUNTRIES.includes(cc) ? "fcfa" : EUR_COUNTRIES.includes(cc) ? "eur" : "usd";
+  const tz = visitorZone();
+  if (!tz || FCFA_TIMEZONES.includes(tz)) return "fcfa";
+  return tz.startsWith("Europe/") ? "eur" : "usd";
+}
 
 /* Choisit la plateforme de paiement : pays vu par l'hébergeur (cookie posé par middleware.ts), sinon fuseau horaire. */
 function pickCheckout(): "swinmo" | "chariow" {
-  const cc = document.cookie.match(new RegExp(`(?:^|; )${COUNTRY_COOKIE}=([A-Z]{2})`))?.[1];
+  const cc = visitorCountry();
   if (cc) return SWINMO_COUNTRIES.includes(cc) ? "swinmo" : "chariow";
   try {
     return SWINMO_TIMEZONES.includes(Intl.DateTimeFormat().resolvedOptions().timeZone) ? "swinmo" : "chariow";
@@ -23,6 +37,7 @@ export default function Motion() {
 
     const pay = pickCheckout();
     root.setAttribute("data-pay", pay);
+    root.setAttribute("data-cur", pickCurrency());
     document.querySelectorAll<HTMLAnchorElement>("a[data-checkout]").forEach((a) => {
       a.href = pay === "swinmo" ? SWINMO_URL : CHARIOW_URL;
     });
